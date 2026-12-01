@@ -72,8 +72,8 @@ jobs:
       run: docker pull ${{ secrets.DOCKER_HUB_USER }}/play-nginx:1.29.5
     - name: Adding alias for image
       run: docker tag ${{ secrets.DOCKER_HUB_USER }}/play-nginx:1.29.5 play-nginx:1.29.5
-    - name: Check current folder
-      run: ls -al
+    - name: Integration Tests with Maven
+      run: mvn failsafe:integration-test
     - name: Check Untracked
       id: untracked
       run: |
