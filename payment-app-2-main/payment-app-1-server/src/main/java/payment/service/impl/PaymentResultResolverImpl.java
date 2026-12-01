@@ -21,6 +21,7 @@ public class PaymentResultResolverImpl implements PaymentResultResolver {
 
         this.states = Map.of(
                 PaymentCreateResult.CREATE_DB_FAILED_TIMEOUT.name(), PaymentResultStateDto.TIMEOUT_ERROR,
+                PaymentCreateResult.CREATE_DB_FAILED_OTHER.name(), PaymentResultStateDto.INTERNAL_ERROR,
                 PaymentSendResult.SENT_TO_PARTNER_FAILED_TIMEOUT.name(), PaymentResultStateDto.TIMEOUT_ERROR,
                 PaymentSendResult.SENT_TO_PARTNER_FAILED_TIMEOUT_NO_RETRY_ALLOWED.name(), PaymentResultStateDto.INTERNAL_ERROR,
                 PaymentSendResult.SENT_TO_PARTNER_UNKNOWN_NO_RETRY_ALLOWED.name(), PaymentResultStateDto.INTERNAL_ERROR,
@@ -28,7 +29,7 @@ public class PaymentResultResolverImpl implements PaymentResultResolver {
                 PaymentUpdateResult.UPDATE_DB_FAILED_OTHER.name(), PaymentResultStateDto.INTERNAL_ERROR);
 
         /*
-            We map by priority from up to bottom see code below
+            We map by priority from up to bottom, see code below
          */
     }
 
