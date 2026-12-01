@@ -11,6 +11,8 @@ target/
 
 /payment-app-2-main/payment-app-1-server/src/main/resources/mvn_plugin/liquibase.yml
 /payment-app-2-main/payment-app-1-server/src/main/resources/creds-local.yml
+/payment-app-2-main/payment-app-1-server/commands/creds
+
 
 ### Eclipse ###
 .apt_generated
