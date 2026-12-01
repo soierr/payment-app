@@ -12,8 +12,8 @@ Not a business application, based on real enterprise experience though
 Under active development. Plans are the following:
 
 - ~~raise unit test coverage: instructions, branches up to 90%~~
-- pipeline feature setup: docker image publish to Docker Hub for integration tests
-- pipeline feature setup: integration test run
+- ~~pipeline feature setup: docker image publish to Docker Hub for integration tests~~
+- ~~pipeline feature setup: integration test run~~
 - release job setup with maven-release-plugin
 - java-client generation setup
 - open api, i.e. swagger, doc creation
