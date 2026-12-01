@@ -68,8 +68,10 @@ jobs:
       with:
         username: ${{ secrets.DOCKER_HUB_USER }}
         password: ${{ secrets.DOCKER_HUB_PWD }}
-    - name: Check Docker
-      run: docker image ls
+    - name: Pull play-nginx
+      run: docker pull soierr/play-nginx:1.29.5
+    - name: Adding alias for image
+      run: docker tag soierr/play-nginx:1.29.5 play-nginx:1.29.5
     - name: Check current folder
       run: ls -al
     - name: Check Untracked
