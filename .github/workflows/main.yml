@@ -8,6 +8,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: Pipeline
     permissions:
       contents: write
       checks: write
