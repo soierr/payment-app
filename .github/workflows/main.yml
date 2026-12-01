@@ -63,7 +63,7 @@ jobs:
         intervals: 100 90 80 70 60 0
         generate-summary: false
         generate-workflow-summary: false
-    - name: Login to Docker Hub
+    - name: Login to Docker
       uses: docker/login-action@v4
       with:
         username: ${{ secrets.DOCKER_HUB_USER }}
