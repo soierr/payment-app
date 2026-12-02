@@ -7,20 +7,23 @@ on:
     
 jobs:
   build:
-    runs-on: ubuntu-latest  
+    runs-on: ubuntu-latest
     permissions:
       contents: write
       checks: write
-    
+
     steps:
     - uses: actions/checkout@v7
+
     - name: Set up JDK 25
       uses: actions/setup-java@v6
       with:
         java-version: '25'
         distribution: 'oracle-openjdk'
-    - name: Build with Maven
+
+    - name: Build and Unit Tests
       run: mvn clean install
+
     - name: Publish Test Results
       uses: EnricoMi/publish-unit-test-result-action@v2
       id: test-results
@@ -29,28 +32,33 @@ jobs:
         files: "./payment-app-2-main/payment-app-1-server/target/surefire-reports/*.xml"
         job_summary: false    
         check_run: false
+
     - name: Check current folder
       run: ls -al
+
     - name: Login to Docker Hub
       uses: docker/login-action@v4
       with:
         username: ${{ secrets.DOCKER_HUB_USER }}
         password: ${{ secrets.DOCKER_HUB_PWD }}
+
     - name: Pull play-nginx
       run: docker pull ${{ secrets.DOCKER_HUB_USER }}/play-nginx:1.29.5
+
     - name: Adding alias for image
       run: docker tag ${{ secrets.DOCKER_HUB_USER }}/play-nginx:1.29.5 play-nginx:1.29.5
-    - name: Integration Tests with Maven
+
+    - name: Integration Tests
       run: mvn failsafe:integration-test
     - uses: actions/checkout@v7
       with:
         ref: badges
         clean: false
-    - name: Conclusion
-      run: echo "Conclusion is ${{ fromJSON( steps.test-results.outputs.json ).conclusion }}"
+
     - name: Check current folder
       run: ls -al
-    - name: Generate tests badge SVG image
+
+    - name: Generate tests SVG badges
       uses: emibcn/badge-action@v2.0.4
       id: tests-badge
       with:
@@ -59,6 +67,7 @@ jobs:
         status: 'All: ${{ fromJSON( steps.test-results.outputs.json ).stats.tests }}, Success: ${{ fromJSON( steps.test-results.outputs.json ).stats.tests_succ }}, Failures: ${{ fromJSON( steps.test-results.outputs.json ).stats.tests_fail }}, Errors: ${{ fromJSON( steps.test-results.outputs.json ).stats.tests_fail }}, Skipped: ${{ fromJSON( steps.test-results.outputs.json ).stats.tests_skip }}'
         color: '640'
         path: ./tests-summary.svg
+
     - name: Generate JaCoCo Badge
       uses: cicirello/jacoco-badge-generator@v2
       with:
@@ -74,6 +83,7 @@ jobs:
         intervals: 100 90 80 70 60 0
         generate-summary: false
         generate-workflow-summary: false
+
     - name: Check Untracked
       id: untracked
       run: |
@@ -87,11 +97,10 @@ jobs:
         git config --local user.name "GitHub Action"
         git add *.svg
         git commit -m "Add/Update all svg badges"
+
     - name: Push badge commit
       uses: ad-m/github-push-action@master
       if: ${{ success() }}
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
-        branch: badges        
-      
-  
+        branch: badges
